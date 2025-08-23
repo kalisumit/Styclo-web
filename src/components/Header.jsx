@@ -5,8 +5,10 @@ import { FaCartShopping } from "react-icons/fa6";
 import { FaCaretDown } from "react-icons/fa";
 import { NavLink, useNavigate } from "react-router-dom";
 import { FiLogIn } from "react-icons/fi";
+import SearchBar from "./SearchBar";
 
 const Menu = [
+  <SearchBar />,
   { id: 1, name: "Home", link: "/" },
   { id: 2, name: "Women Wear", link: "/women" },
   { id: 3, name: "Men Wear", link: "/men" },
@@ -22,9 +24,10 @@ const DropdownLinks = [
 const Header = () => {
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileQuery, setMobileQuery] = useState("");
 
   return (
-    <div className="shadow-md bg-white duration-200 relative z-40 !sticky !top-0">
+    <div className="shadow-md bg-white duration-200 relative z-40  !top-0">
       {/* Top Bar */}
       <div className="bg-primary/40 py-2">
         <div className="container flex justify-between items-center">
@@ -39,14 +42,7 @@ const Header = () => {
           {/* Search, Order, Login, Menu */}
           <div className="flex justify-between items-center gap-4">
             {/* Search */}
-            <div className="relative group hidden sm:block">
-              <input
-                type="text"
-                placeholder="Search"
-                className="w-[200px] sm:w-[200px] group-hover:w-[300px] transition-all duration-300 rounded-full border border-gray-300 px-2 py-1 focus:outline-none focus:border-1 focus:border-primary"
-              />
-              <IoMdSearch className="text-gray-500 group-hover:text-primary absolute top-1/2 -translate-y-1/2 right-3" />
-            </div>
+            <SearchBar />
 
             {/* Order Button */}
             <button
@@ -125,7 +121,29 @@ const Header = () => {
       {/* Mobile Menu */}
       {mobileMenuOpen && (
         <div className="sm:hidden bg-white shadow-md px-4 py-3">
+          <div className="flex items-center gap-2 mb-4">
+      <input
+        type="text"
+        value={mobileQuery}
+        onChange={(e) => setMobileQuery(e.target.value)}
+        placeholder="Search products, categories..."
+        className="w-full rounded-full border border-gray-300 px-3 py-1 focus:outline-none focus:ring-1 focus:ring-primary"
+      />
+      <button
+        aria-label="Search"
+        className="p-2 rounded-full bg-primary text-white"
+        onClick={() => {
+          const q = mobileQuery.trim();
+          if (!q) return;
+          navigate(`/search?q=${encodeURIComponent(q)}`);
+          setMobileMenuOpen(false); // Optional: close menu after search
+        }}
+      >
+        <IoMdSearch />
+      </button>
+    </div>
           <ul className="flex flex-col gap-3">
+
             {Menu.map((data) => (
               <li key={data.id}>
                 <NavLink

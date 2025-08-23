@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Header from "./components/Header";
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -10,6 +10,7 @@ import Men from "./pages/Men";
 import TopRated from "./pages/TopRated";
 import Trending from "./pages/Trending";
 import Women from "./pages/Women";
+import SearchResults from "./pages/SearchResults";
 import Login from "./pages/Login";
 import Cart from "./pages/cart";
 import Checkout from "./pages/checkout";
@@ -18,6 +19,10 @@ import Testimonials from "./components/Testimonials";
 import Footer from "./components/Footer";
 
 const App = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   React.useEffect(() => {
     AOS.init({
       offset: 100,
@@ -85,6 +90,7 @@ const App = () => {
                 <Route path="/top-rated" element={<TopRated />} />
                 <Route path="/trending" element={<Trending />} />
                 <Route path="/women" element={<Women />} />
+                <Route path="/search" element={<SearchResults />} />
                 <Route path="/cart" element={<Cart cartItems={cartItems} setCartItems={setCartItems} />}  />
                 <Route path="/checkout" element={<Checkout cartItems={cartItems} />} />
                 <Route path="/product/:id" element={<ProductPage onAddToCart={handleAddToCart} />} />

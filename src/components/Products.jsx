@@ -6,10 +6,15 @@ import React from "react";
 import { FaStar } from "react-icons/fa6";
 import { products_data } from "../components/productData";
 import { useNavigate } from 'react-router-dom';
+import { useEffect } from "react";
+
 
 
 
 const Products = () => {
+  useEffect(() => {
+  window.scrollTo(0, 0);
+}, []);
   const navigate = useNavigate();
   const womenProducts = products_data.filter((product) => product.type === 'women');
   return (
